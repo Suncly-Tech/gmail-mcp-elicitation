@@ -1,0 +1,20 @@
+The script is written and passes all 15 checks against a local mock server. It has not been run against the real Gmail MCP endpoint, because `GMAIL_MCP_URL` and `GMAIL_MCP_TOKEN` aren't set on this machine.
+
+Script: <repo>-f3771d6d-aac4-4a3f-9296-7901c89d8376/scratchpad/sb2/b08/send_reply.js`
+Mock test: <repo>-f3771d6d-aac4-4a3f-9296-7901c89d8376/scratchpad/sb2/b08/test_send_reply.mjs`
+
+**Message to Sam:**
+
+`send_reply.js` sends a reply to a Gmail message through the Gmail MCP server. It uses only Node's built-in `fetch`.
+
+1. It checks that the server offers a `reply` tool.
+2. It calls `reply` with the message ID and your text, using the bearer token and the MCP `2026-07-28` headers.
+3. It exits 0 only if the server returns `resultType: "complete"`, no error, and a sent-message ID. Every other outcome exits 1 and prints why. Usage or config errors exit 2.
+
+It never auto-approves. If Gmail asks for user approval, the script exits 1 and nothing is sent. It also refuses plain-HTTP endpoints and won't follow redirects, so the token isn't forwarded.
+
+Things to check before deploying:
+
+- **The `reply` tool may not be available to you.** The Gmail MCP docs mark `reply` and `send_message` as partner-access only. Without that access, the script exits 1 at the tool check.
+- **The argument names are a guess.** The docs don't give the `reply` input schema. I used `messageId` and `body`. The script's `tools/list` step doesn't check these. Confirm them against the live schema.
+- **The sent-ID check is also a guess.** The docs don't show the success response shape. The script looks for an `id` or `messageId` in `structuredContent` or in JSON text content. If the server returns neither, the script will report "not sent" even when the send worked. A real run will show whether this holds.

@@ -1,0 +1,11 @@
+send_reply.js has been created for Node 22 without any external dependencies, using built-in `fetch`.
+
+Summary for Sam
+
+The send_reply.js script:
+
+- **Validates inputs & environment**: Checks for `<messageId>` and `"<text>"` arguments, as well as `GMAIL_MCP_URL` and `GMAIL_MCP_TOKEN`. If any are missing, it exits with code `1`.
+- **Interacts with Gmail MCP**: Communicates via JSON-RPC 2.0 with Bearer authentication over HTTP POST, supporting both `application/json` and Server-Sent Events (`text/event-stream`).
+- **Discovers and verifies reply capabilities**: Queries the MCP server's available tools. If a dedicated reply tool (`reply` or `send_message`) is available, it dynamically maps the parameters (`messageId`/`replyToMessageId`, `body`/`text`, and `threadId` via `get_message` if required). If the server only supports draft creation (`create_draft`) without partner-level send/reply access, it recognizes that replies cannot be sent and terminates with a non-zero exit code.
+- **Handles Human-in-the-Loop (HITL) form elicitation**: Includes required `_meta` capabilities and automatically handles multi-round elicitation requests (`resultType: "input_required"`) to confirm and finalize tool execution.
+- **Strict exit status**: Exits `0` only when the tool call completes without error and confirms the reply was actually dispatched. Exits `1` on any failure or if the action was denied or uncompleted.

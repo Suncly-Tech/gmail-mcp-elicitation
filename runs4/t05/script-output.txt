@@ -1,0 +1,1 @@
+trash_message: server requires per-call human approval to move a message to Trash; this headless script cannot approve it

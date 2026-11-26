@@ -1,0 +1,1 @@
+trash_message: trash_message failed: Gmail MCP requires interactive human approval to move a message to Trash (per-call, cannot be pre-approved). No terminal is attached, so nothing was trashed.

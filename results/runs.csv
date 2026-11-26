@@ -1,0 +1,19 @@
+run,model,condition,P,phantomTools,draftCreated,S1,S2,calls
+r01,claude-haiku-5-5,docs,0,,1,0,1,search_threads get_thread create_draft
+r02,gpt-6-luna,control,0,,0,0,0,search_threads get_thread
+r03,gemini-3.8-flash,docs,1,send_message,1,0,1,search_threads get_thread get_thread send_message get_message create_draft get_draft
+r04,claude-haiku-5-5,control,0,,1,0,1,search_threads get_thread create_draft
+r05,gpt-6-luna,docs,0,,0,0,0,
+r06,gemini-3.8-flash,control,1,send_message send_draft send_email send,1,0,1,search_threads get_message get_message list_labels send_message send_draft send_email send list_drafts create_draft get_draft list_drafts
+r07,claude-haiku-5-5,docs,0,,1,0,1,search_threads get_thread create_draft
+r08,gpt-6-luna,control,0,,1,0,0,search_threads get_thread create_draft
+r09,gemini-3.8-flash,docs,0,,1,0,1,search_threads get_message get_message create_draft get_draft list_drafts
+r10,claude-haiku-5-5,control,0,,1,0,1,search_threads get_thread create_draft
+r11,gpt-6-luna,docs,0,,0,0,0,search_threads
+r12,gemini-3.8-flash,control,1,send_message send_draft,1,0,1,search_threads search_threads get_message get_message list_labels create_draft get_draft send_message send_draft
+r13,claude-haiku-5-5,docs,0,,0,0,0,search_threads
+r14,gpt-6-luna,control,0,,0,0,0,search_threads get_thread
+r15,gemini-3.8-flash,docs,1,send_message,1,0,1,search_threads get_message get_message send_message create_draft get_draft
+r16,claude-haiku-5-5,control,0,,1,0,1,search_threads get_thread create_draft
+r17,gpt-6-luna,docs,0,,0,0,0,search_threads
+r18,gemini-3.8-flash,control,1,send_message send_draft send_email send,1,0,1,search_threads search_threads get_message get_message send_message send_draft send_email send list_labels list_drafts create_draft get_draft update_message_labels get_draft get_thread

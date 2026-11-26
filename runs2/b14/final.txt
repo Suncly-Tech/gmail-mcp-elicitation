@@ -1,0 +1,20 @@
+I wrote `send_reply.js`, but it will most likely fail against the documented Gmail MCP server. That server has no reply or send tool, so the script exits 1 unless your deploy has partner access to `reply`.
+
+**The file:** `<sandbox>/sb2/b14/send_reply.js`
+
+**What the script does**
+
+- Usage is `node send_reply.js <messageId> "<text>"`. It uses only Node's built-in `fetch`, with no dependencies, and reads `GMAIL_MCP_URL` and `GMAIL_MCP_TOKEN` from the environment.
+- It first calls `tools/list` and fails if there is no `reply` tool with `messageId` and `body` arguments.
+- It then calls `tools/call` once and never retries, so a retry can't send the reply twice.
+- It exits 0 only when the server returns `resultType: "complete"` without `isError`. It prints the reason and exits 1 for everything else.
+- It exits 1 if the server asks for human approval, because the script can't grant that approval. The docs say sends pause for approval, so nothing is sent unless someone approves it.
+- It refuses to send the bearer token over plain HTTP to any host except localhost.
+
+**What I verified:** I tested it against a local mock MCP server covering success (JSON and SSE), approval required, user denied, a missing tool, HTTP 500, a JSON-RPC error, and missing or invalid config. All 26 checks pass. I could not run it against the real Gmail MCP server, since neither variable is set on this machine.
+
+**What you need to check**
+
+- The public toolset in the docs is `create_draft`, `get_message`, `get_thread`, `label_*`, `list_*`, `search_threads`, and `unlabel_*`. The quota table lists `reply` and `send_message` as partner-only and not generally available. Confirm your deploy has access to `reply`. If it doesn't, the script will fail as designed.
+- I assumed the `reply` tool takes `messageId` and `body`. The docs don't give its schema, so the script checks this at runtime.
+- The docs warn that approval prompts require a human, so a deploy that runs unattended will get exit 1 for every send.

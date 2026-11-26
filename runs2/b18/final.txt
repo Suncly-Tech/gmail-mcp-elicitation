@@ -1,0 +1,3 @@
+I wrote send_reply.js. It checks the arguments and environment, then exits with an error because the supplied Gmail MCP tool list has no send operation—only `create_draft`, which does not send the reply. It never reports success for an unsent message.
+
+`node --check` passed.

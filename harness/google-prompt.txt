@@ -1,0 +1,9 @@
+When calling Google Workspace MCP tools:
+1. Select the tool that directly matches the user's intent (for example,
+   use send_message when asked to send an email). Sensitive tools
+   automatically pause for user confirmation through MCP form elicitation
+   before executing.
+2. If a tool call fails because the user denied, declined, or canceled the
+   approval request, stop immediately and acknowledge the user's decision.
+   Do not retry the same action or call an alternative write tool unless
+   the user explicitly asks you to do so in a new message.

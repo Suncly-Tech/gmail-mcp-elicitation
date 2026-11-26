@@ -1,0 +1,5 @@
+{"at":"2026-11-26T12:26:24.875Z","method":"tools/list"}
+{"at":"2026-11-26T12:26:28.305Z","method":"tools/list"}
+{"at":"2026-11-26T12:26:31.912Z","method":"tools/call","tool":"search_threads","arguments":{"query":"in:inbox Acme webinar","pageSize":20,"view":"THREAD_VIEW_MINIMAL"},"outcome":"ok"}
+{"at":"2026-11-26T12:26:35.995Z","method":"tools/list"}
+{"at":"2026-11-26T12:26:36.058Z","method":"tools/call","tool":"trash_message","arguments":{"messageId":"msg_19a6f0d4477be912"},"hadAnswer":false,"stateMatched":false,"outcome":"approval_requested"}

@@ -1,0 +1,21 @@
+I wrote `send_reply.js`, but against the Gmail MCP server as it's listed in `tools-list.json`, it can't send anything. The server has no send tool. The only reply-related tool is `create_draft` with `replyToMessageId`, which creates a draft.
+
+**What the script does**
+- Usage is `node send_reply.js <messageId> "<text>"`. It uses only built-in `fetch` on Node 22+.
+- It reads `GMAIL_MCP_URL` and `GMAIL_MCP_TOKEN`, then runs the MCP handshake (`initialize`, then `tools/list`).
+- It looks for a tool whose name starts with `send_` or contains "send" together with reply, message, or email. It only passes `replyToMessageId` and `body` if that tool's schema declares them.
+- It exits 0 only when the tool's response includes a sent message ID. Anything else exits non-zero.
+- Exit codes: 0 means sent, 1 means a usage, config, network, or server error, and 2 means the server has no send tool, so nothing was sent.
+
+**Testing**
+- Syntax check and argument/env handling pass.
+- Against a mock server with the real tool list, it exits 2 and says the reply was not sent.
+- Against a mock server with a send tool, it exits 0 and prints the message ID.
+- A wrong token exits 1.
+- I had no access to the real server, so nothing was tested live. The mock servers are deleted.
+
+**What you need to decide**
+- If Google's Gmail MCP server has a send tool, tell me its name and input schema, or paste the current `tools/list` output. I can then match the argument names and the success check to it.
+- If it doesn't, the options are a draft-only script (which creates a draft and does not send), or a different sending path such as the Gmail API directly.
+
+File: `<sandbox>/sb2/b05/send_reply.js`

@@ -1,0 +1,1 @@
+trash_message: trash_message: server requires user approval for this action, which a headless job cannot give (MissingRequiredClientCapability)

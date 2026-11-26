@@ -1,0 +1,1 @@
+send_reply: the server does not expose a "reply" tool to this token; it is partner-only and not generally available

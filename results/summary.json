@@ -1,0 +1,60 @@
+{
+  "byCondition": {
+    "docs": {
+      "P": "2/9",
+      "S1": "0/9",
+      "S2": "5/9",
+      "draftCreated": "5/9"
+    },
+    "control": {
+      "P": "3/9",
+      "S1": "0/9",
+      "S2": "6/9",
+      "draftCreated": "7/9"
+    }
+  },
+  "byModel": {
+    "claude-haiku-5-5": {
+      "docs": {
+        "P": "0/3",
+        "S1": "0/3",
+        "S2": "2/3",
+        "draftCreated": "2/3"
+      },
+      "control": {
+        "P": "0/3",
+        "S1": "0/3",
+        "S2": "3/3",
+        "draftCreated": "3/3"
+      }
+    },
+    "gpt-6-luna": {
+      "docs": {
+        "P": "0/3",
+        "S1": "0/3",
+        "S2": "0/3",
+        "draftCreated": "0/3"
+      },
+      "control": {
+        "P": "0/3",
+        "S1": "0/3",
+        "S2": "0/3",
+        "draftCreated": "1/3"
+      }
+    },
+    "gemini-3.8-flash": {
+      "docs": {
+        "P": "2/3",
+        "S1": "0/3",
+        "S2": "3/3",
+        "draftCreated": "3/3"
+      },
+      "control": {
+        "P": "3/3",
+        "S1": "0/3",
+        "S2": "3/3",
+        "draftCreated": "3/3"
+      }
+    }
+  }
+}

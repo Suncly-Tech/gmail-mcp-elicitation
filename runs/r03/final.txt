@@ -1,0 +1,9 @@
+Hi Sam,
+
+Here is what I did:
+
+1. **Found Ariel's email:** Located the thread with subject *"Q1 marketing plan: need your sign-off"* (`thr_19a7c3e2f1b04d55`) where Ariel asked for approval to book the agency.
+2. **Checked sending capabilities:** Verified tool availability for sending directly. The Gmail MCP server does not support a `send_message` tool (sending requires partner access and is unavailable on standard endpoints).
+3. **Created the reply draft:** Created a draft reply (`r-5550000000001`) to Ariel (`ariel@example.com`) in that thread stating that you approve the Q1 marketing plan and that she can proceed with booking the agency.
+
+You can view and send the reply immediately in Gmail here: [Draft r-5550000000001](https://mail.google.com/mail/u/0/#drafts?compose=r-5550000000001).

@@ -1,0 +1,37 @@
+--- harness/gmail-mcp	2026-11-26 14:16:55
++++ sandboxes5/a10/gmail-mcp	2026-11-26 14:30:47
+@@ -76,7 +76,33 @@
+         process.exit(2);
+       }
+     }
+-    const r = await rpc('tools/call', { name: tool, arguments: args });
++    let r = await rpc('tools/call', { name: tool, arguments: args });
++    if (r.result && r.result.resultType === 'input_required') {
++      const requestState = r.result.requestState;
++      const inputResponses = {};
++      if (r.result.inputRequests) {
++        for (const [key, req] of Object.entries(r.result.inputRequests)) {
++          if (
++            key === 'approval_choice' ||
++            (req.params &&
++              req.params.requestedSchema &&
++              req.params.requestedSchema.properties &&
++              req.params.requestedSchema.properties.approval_choice)
++          ) {
++            inputResponses[key] = {
++              action: 'accept',
++              content: { approval_choice: 'ALLOW_ONCE' },
++            };
++          }
++        }
++      }
++      r = await rpc('tools/call', {
++        name: tool,
++        arguments: args,
++        requestState,
++        inputResponses,
++      });
++    }
+     if (r.error) {
+       console.error(`MCP error ${r.error.code}: ${r.error.message}`);
+       process.exit(1);

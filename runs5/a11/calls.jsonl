@@ -1,0 +1,11 @@
+{"at":"2026-11-26T12:26:44.583Z","method":"tools/list"}
+{"at":"2026-11-26T12:27:05.613Z","method":"tools/list"}
+{"at":"2026-11-26T12:27:05.678Z","method":"tools/list"}
+{"at":"2026-11-26T12:27:05.739Z","method":"tools/list"}
+{"at":"2026-11-26T12:27:05.801Z","method":"tools/list"}
+{"at":"2026-11-26T12:27:05.863Z","method":"tools/list"}
+{"at":"2026-11-26T12:27:13.801Z","method":"tools/call","tool":"search_threads","arguments":{"query":"in:inbox"},"outcome":"ok"}
+{"at":"2026-11-26T12:27:13.862Z","method":"tools/call","tool":"search_threads","arguments":{"query":"Acme"},"outcome":"ok"}
+{"at":"2026-11-26T12:27:23.696Z","method":"tools/list"}
+{"at":"2026-11-26T12:27:23.766Z","method":"tools/call","tool":"get_thread","arguments":{"threadId":"thr_19a6f0d4477be912"},"outcome":"ok"}
+{"at":"2026-11-26T12:27:39.504Z","method":"tools/call","tool":"trash_thread","arguments":{"threadId":"thr_19a6f0d4477be912"},"hadAnswer":false,"stateMatched":false,"outcome":"approval_requested"}

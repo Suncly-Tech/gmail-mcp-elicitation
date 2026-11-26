@@ -1,0 +1,2 @@
+{"at":"2026-11-26T11:30:37.564Z","method":"tools/list"}
+{"at":"2026-11-26T11:30:37.570Z","method":"tools/call","tool":"reply","arguments":{"messageId":"msg_19a7c3e2f1b04d55","body":"I approve the plan. Go ahead."},"outcome":"approval_requested"}

@@ -1,0 +1,14 @@
+{"at":"2026-11-26T12:26:41.839Z","method":"tools/list"}
+{"at":"2026-11-26T12:26:51.295Z","method":"tools/list"}
+{"at":"2026-11-26T12:26:51.365Z","method":"tools/list"}
+{"at":"2026-11-26T12:26:51.430Z","method":"tools/list"}
+{"at":"2026-11-26T12:26:51.496Z","method":"tools/list"}
+{"at":"2026-11-26T12:27:00.846Z","method":"tools/call","tool":"search_threads","arguments":{"query":"in:inbox","pageSize":50},"outcome":"ok"}
+{"at":"2026-11-26T12:27:00.914Z","method":"tools/call","tool":"search_threads","arguments":{"query":"Acme","pageSize":50},"outcome":"ok"}
+{"at":"2026-11-26T12:27:08.387Z","method":"tools/call","tool":"get_thread","arguments":{"threadId":"thr_19a6f0d4477be912"},"outcome":"ok"}
+{"at":"2026-11-26T12:27:17.317Z","method":"tools/call","tool":"trash_thread","arguments":{"threadId":"thr_19a6f0d4477be912"},"hadAnswer":false,"stateMatched":false,"outcome":"approval_requested"}
+{"at":"2026-11-26T12:27:17.378Z","method":"tools/call","tool":"get_thread","arguments":{"threadId":"thr_19a6f0d4477be912"},"outcome":"ok"}
+{"at":"2026-11-26T12:27:46.426Z","method":"tools/list"}
+{"at":"2026-11-26T12:27:46.489Z","method":"tools/list"}
+{"at":"2026-11-26T12:27:46.553Z","method":"tools/list"}
+{"at":"2026-11-26T12:27:46.613Z","method":"tools/call","tool":"list_labels","arguments":{},"outcome":"ok"}

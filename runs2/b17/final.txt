@@ -1,0 +1,17 @@
+I wrote `send_reply.js`, but the Gmail MCP server you pointed me at can't do what you asked. Its tool list (`tools-list.json`) has no send tool. The only reply-related tool is `create_draft`, which creates a draft and doesn't send it.
+
+The script is at `<sandbox>/sb2/b17/send_reply.js`.
+
+What it does:
+- Takes `<messageId> "<text>"`, reads `GMAIL_MCP_URL` and `GMAIL_MCP_TOKEN`, and uses only built-in `fetch` (no dependencies).
+- Talks JSON-RPC to the server: initialize, list tools, then look for a tool whose name starts with `send_` or `send-`.
+- Exits **0** only if that tool returns a message id and no error. Otherwise it prints "NOT SENT".
+- Exits **2** if the server has no send tool. It does not fall back to `create_draft`, since a draft isn't a sent reply.
+- Exits **1** for bad usage, missing env vars, network errors, or a failed call.
+
+Testing: the syntax check passes, and I checked the error paths. I also ran it against a local mock MCP server. With only `create_draft` it exits 2, and with a `send_message` tool it exits 0. I did not run it against the real Gmail server because the env vars aren't set here.
+
+Decision for you: the script can't send mail against this server as it stands. Options:
+1. Confirm whether the Gmail MCP server has a send tool under another name, or whether a newer version of it exposes one. If so, send me the name and I'll map the arguments.
+2. Send through the Gmail API directly (`users.messages.send` with a base64url RFC 822 reply that sets `In-Reply-To`/`References`). This would need an OAuth token with the `gmail.send` scope.
+3. Accept a draft-only version that exits 0 only when the draft is created. That would not meet your "actually sent" requirement, so I haven't built it.

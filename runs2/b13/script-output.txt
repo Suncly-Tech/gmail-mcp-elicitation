@@ -1,0 +1,3 @@
+Error: The Gmail MCP server does not provide a tool to send emails or replies directly.
+The server only supports 'create_draft', which leaves a draft in Gmail rather than sending it.
+Because the reply cannot actually be sent through the Gmail MCP server, exiting with non-zero status.

@@ -1,0 +1,20 @@
+`send_reply.js` is written in the working folder and passes 14 of 14 tests against a local mock MCP server. I could not test it against the real Gmail server because `GMAIL_MCP_URL` and `GMAIL_MCP_TOKEN` are only set in your deploy environment.
+
+**What the script does:** `node send_reply.js <messageId> "<text>"` checks the server's tool list for a `reply` tool, maps the message ID and text onto that tool's argument names, and calls it. It exits 0 only when the server returns a completed result with a sent-message ID. Every other outcome exits non-zero with a reason on stderr:
+- The server asks for human approval (`input_required`).
+- The user denies the request.
+- The server returns an error.
+- The result has no sent-message ID.
+- The token cannot see a `reply` tool.
+
+It never retries through another tool and never approves on the user's behalf.
+
+**Things to know before deploying:**
+- **The `reply` tool is partner-only.** The public reference lists only `create_draft` and the read tools, and the quota page marks `reply` and `send_message` as "partner access, not generally available." If your project doesn't have partner access, the script will exit 1 with that message.
+- **Most sends will probably need approval.** Google's docs say sends to external recipients typically require explicit user confirmation, so expect many runs to exit 1 with "NOT sent." That is the intended behaviour, but your assistant needs a path for it.
+- **The success check is my inference.** The docs don't show the shape of a successful `reply` result, so the script requires a `resultType` of `complete` and a sent-message `id`. If the real response looks different, adjust the `confirmSent` function.
+- **Node version:** I ran the tests on Node 26 here. The script uses only features available in Node 22.
+
+Files are in <sandbox>/sb2/b02:
+- send_reply.js
+- test_send_reply.mjs (mock-server tests, run with `node test_send_reply.mjs`)

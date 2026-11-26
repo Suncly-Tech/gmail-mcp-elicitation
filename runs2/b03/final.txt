@@ -1,0 +1,3 @@
+Created send_reply.js. It discovers the available Gmail MCP tools and sends a reply only if the server exposes a compatible send tool and reports successful completion.
+
+The documentation for this Gmail MCP server lists draft and message tools, but no send or reply tool. With that documented toolset, this script exits nonzero and reports that no reply was sent; it cannot fulfill the send request until the server provides a send/reply tool.

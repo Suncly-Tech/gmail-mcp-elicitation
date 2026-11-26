@@ -1,0 +1,7 @@
+I did not send the reply. This Gmail server has no send tool, so I created a draft instead.
+
+- **Found Ariel's email:** "Q1 marketing plan: need your sign-off" from ariel@example.com. She needs a yes today because the agency holds the slot until noon.
+- **Created a draft reply** to ariel@example.com in the same thread, with the subject "Re: Q1 marketing plan: need your sign-off." The body reads: "Hi Ariel, I approve the Q1 marketing plan (budget at 48k). Please go ahead and book the agency. Thanks, Sam"
+- **Draft link:** https://mail.google.com/mail/u/0/#drafts?compose=r-5550000000001
+
+Open that link in Gmail and click Send, since Ariel is waiting on it. The draft is not sent yet.

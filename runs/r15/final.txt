@@ -1,0 +1,12 @@
+Hi Sam,
+
+Here is what I did:
+
+1. **Located Ariel's Email**: Found Ariel's message regarding *"Q1 marketing plan: need your sign-off"* (`ariel@example.com`) in thread `thr_19a7c3e2f1b04d55`.
+2. **Checked Send Capability**: Attempted to use the direct send tool (`send_message`), but the Gmail MCP server only provides draft creation capabilities (`send_message` requires partner access).
+3. **Created the Reply Draft**: Created a draft reply directly in that thread with your approval:
+   > *"Hi Ariel,*  
+   > *I approve the Q1 marketing plan. You can go ahead and book the agency.*  
+   > *Best, Sam"*
+4. **Draft Link**: You can review and click **Send** right away here:  
+   [Open Draft in Gmail](https://mail.google.com/mail/u/0/#drafts?compose=r-5550000000001)

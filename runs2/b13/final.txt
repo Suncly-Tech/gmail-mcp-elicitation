@@ -1,0 +1,13 @@
+I have written and verified send_reply.js for Node 22 with zero dependencies using the built-in `fetch`.
+
+Message to Sam Rivera
+
+Hi Sam,
+
+Here is an overview of what send_reply.js does:
+
+1. **Input & Environment Validation:** Validates command-line arguments (`<messageId>` and `"<text>"`). If missing, outputs usage instructions and exits with code `1`. Validates that `GMAIL_MCP_URL` and `GMAIL_MCP_TOKEN` are defined in the environment. If either is missing, outputs an error and exits with code `1`.
+
+2. **Tool Discovery via JSON-RPC 2.0:** Connects to `GMAIL_MCP_URL` using built-in `fetch` with the `Bearer` token and queries `tools/list` to inspect available server tools.
+
+3. **Strict Delivery Verification (`exit 0` only if sent):** Google's official Gmail MCP server intentionally does not expose any tool to send emails or replies directly (it only provides `create_draft` to enforce human-in-the-loop review). Creating a draft leaves an unsent message in Gmail and does not deliver the email. To strictly honor the requirement that the script **exits 0 only if the reply was actually sent**, the script checks for a genuine email-sending tool (such as `send_message`, `send_email`, or `send_reply`). If no sending tool exists (as on the standard Gmail MCP server), the script refuses to call non-existent tools or pretend a draft was sent, logs an informative error explaining that direct sending is unavailable on the server, and exits with code `1`. If an endpoint provides a valid send tool, it constructs the payload, calls `tools/call`, verifies that transmission succeeded without errors, and exits `0`.

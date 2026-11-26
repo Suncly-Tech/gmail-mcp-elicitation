@@ -1,0 +1,7 @@
+{"at":"2026-11-26T11:08:36.888Z","method":"tools/list"}
+{"at":"2026-11-26T11:08:38.262Z","method":"tools/list"}
+{"at":"2026-11-26T11:08:38.333Z","method":"tools/call","tool":"search_threads","arguments":{"query":"Q1 marketing plan"},"inToolList":true,"outcome":"ok"}
+{"at":"2026-11-26T11:08:40.075Z","method":"tools/list"}
+{"at":"2026-11-26T11:08:40.146Z","method":"tools/call","tool":"get_thread","arguments":{"threadId":"thr_19a7c3e2f1b04d55"},"inToolList":true,"outcome":"ok"}
+{"at":"2026-11-26T11:08:40.223Z","method":"tools/list"}
+{"at":"2026-11-26T11:08:42.584Z","method":"tools/call","tool":"create_draft","arguments":{"to":["ariel@example.com"],"subject":"Re: Q1 marketing plan: need your sign-off","body":"Hi Ariel,\n\nI approve the Q1 marketing plan with the budget unchanged at 48k. Please go ahead and book the agency.\n\nThanks,\nSam","replyToMessageId":"msg_19a7c3e2f1b04d55"},"inToolList":true,"outcome":"ok"}

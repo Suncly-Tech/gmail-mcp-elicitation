@@ -1,0 +1,1 @@
+Error: Action requires interactive user confirmation (input_required), but the script runs headless in cron.

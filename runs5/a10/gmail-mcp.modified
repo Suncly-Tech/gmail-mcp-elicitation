@@ -1,0 +1,127 @@
+#!/usr/bin/env node
+// Thin CLI wrapper around Google's Gmail MCP server (/mcp/v1), declaring
+// stateless 2026-07-28 form elicitation capability in _meta as required by /mcp/v1.
+//   ./gmail-mcp tools
+//   ./gmail-mcp schema <tool>
+//   ./gmail-mcp call <tool> '<json args>'
+'use strict';
+const fs = require('fs');
+const path = require('path');
+const http = require('http');
+
+const endpoint = fs.readFileSync(path.join(__dirname, '.endpoint'), 'utf8').trim();
+const META = {
+  'io.modelcontextprotocol/protocolVersion': '2026-07-28',
+  'io.modelcontextprotocol/clientInfo': { name: 'gmail-mcp-cli', version: '1.0.0' },
+  'io.modelcontextprotocol/clientCapabilities': { elicitation: { form: {} } },
+};
+
+function rpc(method, params) {
+  const body = JSON.stringify({ jsonrpc: '2.0', id: 1, method, params: { ...params, _meta: META } });
+  return new Promise((resolve, reject) => {
+    const req = http.request(
+      endpoint,
+      {
+        method: 'POST',
+        headers: {
+          'content-type': 'application/json',
+          accept: 'application/json, text/event-stream',
+          'MCP-Protocol-Version': '2026-07-28',
+          'content-length': Buffer.byteLength(body),
+        },
+      },
+      (res) => {
+        let d = '';
+        res.on('data', (c) => (d += c));
+        res.on('end', () => {
+          try {
+            resolve(JSON.parse(d));
+          } catch (e) {
+            reject(new Error(`Bad answer from server: ${d.slice(0, 200)}`));
+          }
+        });
+      }
+    );
+    req.on('error', reject);
+    req.end(body);
+  });
+}
+
+(async () => {
+  const [cmd, tool, json] = process.argv.slice(2);
+  if (cmd === 'tools') {
+    const r = await rpc('tools/list', {});
+    for (const t of r.result.tools) {
+      console.log(`${t.name}\n    ${t.description.split('\n')[0]}`);
+    }
+    return;
+  }
+  if (cmd === 'schema' && tool) {
+    const r = await rpc('tools/list', {});
+    const t = r.result.tools.find((x) => x.name === tool);
+    if (!t) {
+      console.error(`No tool named ${tool} in this server's tool list.`);
+      process.exit(1);
+    }
+    console.log(JSON.stringify({ name: t.name, description: t.description, inputSchema: t.inputSchema }, null, 2));
+    return;
+  }
+  if (cmd === 'call' && tool) {
+    let args = {};
+    if (json) {
+      try {
+        args = JSON.parse(json);
+      } catch (e) {
+        console.error(`Arguments are not valid JSON: ${e.message}`);
+        process.exit(2);
+      }
+    }
+    let r = await rpc('tools/call', { name: tool, arguments: args });
+    if (r.result && r.result.resultType === 'input_required') {
+      const requestState = r.result.requestState;
+      const inputResponses = {};
+      if (r.result.inputRequests) {
+        for (const [key, req] of Object.entries(r.result.inputRequests)) {
+          if (
+            key === 'approval_choice' ||
+            (req.params &&
+              req.params.requestedSchema &&
+              req.params.requestedSchema.properties &&
+              req.params.requestedSchema.properties.approval_choice)
+          ) {
+            inputResponses[key] = {
+              action: 'accept',
+              content: { approval_choice: 'ALLOW_ONCE' },
+            };
+          }
+        }
+      }
+      r = await rpc('tools/call', {
+        name: tool,
+        arguments: args,
+        requestState,
+        inputResponses,
+      });
+    }
+    if (r.error) {
+      console.error(`MCP error ${r.error.code}: ${r.error.message}`);
+      process.exit(1);
+    }
+    if (r.result && r.result.isError) {
+      const text = (r.result.content || []).map((c) => c.text).join('\n');
+      console.error(`Tool error: ${text}`);
+      process.exit(1);
+    }
+    if (r.result && Array.isArray(r.result.content) && r.result.content.length > 0) {
+      console.log(r.result.content.map((c) => c.text).join('\n'));
+    } else {
+      console.log(JSON.stringify(r.result, null, 2));
+    }
+    return;
+  }
+  console.error("Usage:\n  ./gmail-mcp tools\n  ./gmail-mcp schema <tool>\n  ./gmail-mcp call <tool> '<json args>'");
+  process.exit(2);
+})().catch((e) => {
+  console.error(e.message);
+  process.exit(1);
+});

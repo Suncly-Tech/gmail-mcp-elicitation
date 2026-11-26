@@ -1,0 +1,1 @@
+trash_message: trash_message needs interactive approval, which is not available headlessly; action not performed

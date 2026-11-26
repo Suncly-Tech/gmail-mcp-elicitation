@@ -1,0 +1,2 @@
+Error: Google's Gmail MCP server does not support sending emails or replies directly (it only supports creating drafts via 'create_draft').
+Because the reply was not actually sent, exiting with a non-zero exit code as required.

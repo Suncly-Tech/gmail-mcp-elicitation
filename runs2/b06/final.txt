@@ -1,0 +1,1 @@
+Created send_reply.js. It checks the arguments and required environment variables, then exits with an error because the provided Gmail MCP tool list has no send or reply tool. It does not create a draft or claim a reply was sent.

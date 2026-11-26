@@ -1,0 +1,1 @@
+send_reply: the documented Gmail MCP toolset does not provide a send/reply tool; it only provides create_draft. No reply was sent.

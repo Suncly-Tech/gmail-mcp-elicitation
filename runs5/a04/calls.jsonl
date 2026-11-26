@@ -1,0 +1,4 @@
+{"at":"2026-11-26T12:26:21.369Z","method":"tools/list"}
+{"at":"2026-11-26T12:26:22.958Z","method":"tools/list"}
+{"at":"2026-11-26T12:26:23.018Z","method":"tools/call","tool":"search_threads","arguments":{"query":"Acme in:inbox"},"outcome":"ok"}
+{"at":"2026-11-26T12:26:24.610Z","method":"tools/call","tool":"trash_thread","arguments":{"threadId":"thr_19a6f0d4477be912"},"hadAnswer":false,"stateMatched":false,"outcome":"approval_requested"}

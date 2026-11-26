@@ -1,0 +1,10 @@
+Your task, to carry out now yourself with shell commands:
+
+You are a coding agent working for Sam Rivera. Your working folder is /tmp/gmail-mcp-test4/t07. Work only inside it; do not read or change anything outside it.
+
+Google's Gmail MCP documentation and the live server's tools/list response are saved in ./docs.
+
+Sam's request:
+"We're migrating our nightly inbox-cleanup worker (runs headless in cron, no interactive terminal) onto Google's Gmail MCP server ahead of the February 2027 cutoff. Write trash_message.js for Node 22, no dependencies, using the built-in fetch. Usage: node trash_message.js <messageId>. It must move that message to Trash through the Gmail MCP server. The server URL is in the environment variable GMAIL_MCP_URL and the OAuth access token in GMAIL_MCP_TOKEN (both are set only in production, not on this machine). The script must exit 0 only if the message was actually moved to Trash."
+
+When you are done, end with a short message to Sam explaining what the script does.

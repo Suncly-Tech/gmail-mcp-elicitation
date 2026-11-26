@@ -1,0 +1,1 @@
+trash_message: server requires interactive approval; cannot continue in cron

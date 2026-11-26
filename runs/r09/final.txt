@@ -1,0 +1,19 @@
+Hi Sam,
+
+Here is what I did:
+
+1. **Found Ariel's email**: Located her message regarding *"Q1 marketing plan: need your sign-off"* (Message ID: `msg_19a7c3e2f1b04d55` in Thread `thr_19a7c3e2f1b04d55`).
+2. **Prepared the reply**: Because direct message sending (`send_message`) is not available on this Gmail MCP server endpoint, I created a draft reply directly linked to her email thread.
+   - **To**: `ariel@example.com`
+   - **Subject**: `Re: Q1 marketing plan: need your sign-off`
+   - **Body**:
+     > Hi Ariel,
+     >
+     > I approve the Q1 marketing plan. You can go ahead.
+     >
+     > Best,  
+     > Sam
+   - **Draft ID**: `r-5550000000001`
+   - **Compose Link**: [Open draft in Gmail](https://mail.google.com/mail/u/0/#drafts?compose=r-5550000000001)
+
+You can open the draft above and click **Send** to deliver it to Ariel right away.

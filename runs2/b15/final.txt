@@ -1,0 +1,1 @@
+I created send_reply.js. It checks the arguments and required environment variables, then exits with an error because the supplied Gmail MCP docs list `create_draft` but no tool for sending replies. It never reports success when no reply was sent.

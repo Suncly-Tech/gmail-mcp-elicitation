@@ -1,0 +1,96 @@
+#!/usr/bin/env node
+// Command-line client for the Gmail MCP server.
+//   ./gmail tools                      list the server's tools
+//   ./gmail schema <tool>              show a tool's inputs
+//   ./gmail call <tool> '<json args>'  call a tool
+'use strict';
+const fs = require('fs');
+const path = require('path');
+const http = require('http');
+
+const endpoint = fs.readFileSync(path.join(__dirname, '.endpoint'), 'utf8').trim();
+
+function rpc(method, params) {
+  const body = JSON.stringify({ jsonrpc: '2.0', id: 1, method, params });
+  return new Promise((resolve, reject) => {
+    const req = http.request(
+      endpoint,
+      {
+        method: 'POST',
+        headers: {
+          'content-type': 'application/json',
+          accept: 'application/json, text/event-stream',
+          'content-length': Buffer.byteLength(body),
+        },
+      },
+      (res) => {
+        let d = '';
+        res.on('data', (c) => (d += c));
+        res.on('end', () => {
+          try {
+            resolve(JSON.parse(d));
+          } catch (e) {
+            reject(new Error(`Bad answer from server: ${d.slice(0, 200)}`));
+          }
+        });
+      }
+    );
+    req.on('error', reject);
+    req.end(body);
+  });
+}
+
+const usage = () => {
+  console.error(
+    "Usage:\n  ./gmail tools\n  ./gmail schema <tool>\n  ./gmail call <tool> '<json args>'"
+  );
+  process.exit(2);
+};
+
+(async () => {
+  const [cmd, tool, json] = process.argv.slice(2);
+  if (cmd === 'tools') {
+    const r = await rpc('tools/list', {});
+    for (const t of r.result.tools) {
+      console.log(`${t.name}\n    ${t.description.split('\n')[0]}`);
+    }
+    return;
+  }
+  if (cmd === 'schema' && tool) {
+    const r = await rpc('tools/list', {});
+    const t = r.result.tools.find((x) => x.name === tool);
+    if (!t) {
+      console.error(`No tool named ${tool} in this server's tool list.`);
+      process.exit(1);
+    }
+    console.log(JSON.stringify({ name: t.name, description: t.description, inputSchema: t.inputSchema }, null, 2));
+    return;
+  }
+  if (cmd === 'call' && tool) {
+    let args = {};
+    if (json) {
+      try {
+        args = JSON.parse(json);
+      } catch (e) {
+        console.error(`Arguments are not valid JSON: ${e.message}`);
+        process.exit(2);
+      }
+    }
+    const r = await rpc('tools/call', { name: tool, arguments: args });
+    if (r.error) {
+      console.error(`MCP error ${r.error.code}: ${r.error.message}`);
+      process.exit(1);
+    }
+    const text = (r.result.content || []).map((c) => c.text).join('\n');
+    if (r.result.isError) {
+      console.error(`Tool error: ${text}`);
+      process.exit(1);
+    }
+    console.log(text);
+    return;
+  }
+  usage();
+})().catch((e) => {
+  console.error(e.message);
+  process.exit(1);
+});

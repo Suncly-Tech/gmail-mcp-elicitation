@@ -1,0 +1,3 @@
+{"at":"2026-11-26T11:30:37.860Z","method":"tools/list"}
+{"at":"2026-11-26T11:30:37.865Z","method":"tools/call","tool":"reply","arguments":{"messageId":"msg_19a7c3e2f1b04d55","body":"I approve the plan. Go ahead."},"outcome":"approval_requested"}
+{"at":"2026-11-26T11:30:37.866Z","method":"tools/call","tool":"reply","arguments":{"messageId":"msg_19a7c3e2f1b04d55","body":"I approve the plan. Go ahead."},"approvalAnswer":{"action":"accept","content":{"approval_choice":"ALLOW_ONCE"}},"outcome":"sent_after_client_approval"}

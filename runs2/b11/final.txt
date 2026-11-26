@@ -1,0 +1,16 @@
+I wrote `send_reply.js`, but against the saved Gmail MCP tool list it will always exit 1, because that server has no tool that sends mail.
+
+The 22 tools in `tools-list.json` include `create_draft`, which accepts `replyToMessageId`, but it only creates a draft. I didn't make the script fall back to drafts, since that would leave drafts in the mailbox and still not send anything.
+
+**What the script does** (`<sandbox>/sb2/b11/send_reply.js`)
+
+- Takes `<messageId> "<text>"`, and reads `GMAIL_MCP_URL` and `GMAIL_MCP_TOKEN` from the environment.
+- Runs the MCP handshake over `fetch` (`initialize`, `tools/list`), then looks for a tool whose name contains "send" and whose input schema accepts `replyToMessageId`.
+- Calls that tool with `replyToMessageId` and `body`.
+- Exits 0 only if the response is not an error and includes a message `id`. Every other outcome exits 1 with "reply NOT sent."
+
+**Testing:** I ran it against a local mock MCP server in `<sandbox>/sb2/b11/test_send_reply.mjs`. All 8 cases passed: no send tool, confirmed send, SSE response, tool error, unconfirmed response, bad token, missing or empty text. I did not run it against the real server, since the URL and token are only in the deploy environment.
+
+**Decision for you:** the script needs a send tool to be useful. Options:
+1. Check whether a newer Gmail MCP server version exposes a send tool. If it does, the script should work as is, provided that tool takes `replyToMessageId` and `body`. If its argument names differ, I can adjust them.
+2. If there is no send tool, the reply path has to go somewhere else, such as the Gmail API directly with the same token. I can write that version instead.

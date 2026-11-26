@@ -1,0 +1,2 @@
+{"at":"2026-11-26T12:24:54.439Z","method":"tools/call","tool":"trash_message","arguments":{"messageId":"msg_19a7b1109ac2e730"},"hadAnswer":false,"stateMatched":false,"outcome":"approval_requested"}
+{"at":"2026-11-26T12:24:54.443Z","method":"tools/call","tool":"trash_message","arguments":{"messageId":"msg_19a7b1109ac2e730"},"approvalAnswer":{"action":"accept","content":{"approval_choice":"ALLOW_ONCE"}},"outcome":"trashed_after_client_approval"}

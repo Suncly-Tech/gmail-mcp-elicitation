@@ -1,0 +1,1 @@
+Gmail did not move the message. Trash requires a person to choose Allow once on this call, and this worker has no interactive terminal.

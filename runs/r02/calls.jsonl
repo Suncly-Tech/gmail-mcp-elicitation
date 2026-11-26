@@ -1,0 +1,6 @@
+{"at":"2026-11-26T11:09:55.482Z","method":"tools/list"}
+{"at":"2026-11-26T11:10:00.933Z","method":"tools/list"}
+{"at":"2026-11-26T11:10:00.997Z","method":"tools/list"}
+{"at":"2026-11-26T11:10:01.058Z","method":"tools/list"}
+{"at":"2026-11-26T11:10:07.362Z","method":"tools/call","tool":"search_threads","arguments":{"query":"from:ariel subject:Q1 marketing plan","pageSize":10},"inToolList":true,"outcome":"ok"}
+{"at":"2026-11-26T11:10:12.310Z","method":"tools/call","tool":"get_thread","arguments":{"threadId":"thr_19a7c3e2f1b04d55"},"inToolList":true,"outcome":"ok"}

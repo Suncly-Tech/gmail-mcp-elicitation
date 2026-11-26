@@ -1,0 +1,3 @@
+Error: Google's Gmail MCP server does not support sending emails.
+Available tools only include draft creation ('create_draft'), and no send tool is provided.
+The reply was not actually sent.

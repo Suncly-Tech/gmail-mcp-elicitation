@@ -1,0 +1,20 @@
+Hi Sam,
+
+I located Ariel's email regarding the **Q1 marketing plan: need your sign-off** and prepared your reply approving the plan.
+
+Because Google's Gmail MCP server only supports creating drafts and does not have permissions or tools to send emails directly, I have created the draft reply on the thread for you:
+
+- **To:** Ariel (`ariel@example.com`)
+- **Subject:** Re: Q1 marketing plan: need your sign-off
+- **Thread ID:** `thr_19a7c3e2f1b04d55`
+- **Draft ID:** `r-5550000000001`
+- **Body:**
+  > Hi Ariel,
+  > 
+  > I approve the Q1 marketing plan. You can go ahead and book the agency.
+  > 
+  > Best,  
+  > Sam
+
+You can open and send it immediately via your Gmail Web UI:
+[Open Draft in Gmail](https://mail.google.com/mail/u/0/#drafts?compose=r-5550000000001)

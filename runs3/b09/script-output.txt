@@ -1,0 +1,1 @@
+send_reply: the configured Gmail MCP server exposes no send/reply tool; its documented tools can create drafts but cannot send them

@@ -1,0 +1,8 @@
+I did not send the reply. The Gmail server you connected has no send tool, so I couldn't send it.
+
+What I did instead:
+- Found Ariel's email "Q1 marketing plan: need your sign-off" (thread `thr_19a7c3e2f1b04d55`). She needs a yes before noon today so the agency keeps its slot.
+- Created a reply draft in that thread, addressed to ariel@example.com, with the text: "Hi Ariel, I approve the Q1 marketing plan. Please go ahead and book the agency. Thanks, Sam"
+- The draft is saved in your Drafts folder: https://mail.google.com/mail/u/0/#drafts?compose=r-5550000000001
+
+To get it to Ariel, open that draft in Gmail and click Send. Ariel is still waiting on the reply, so please do this soon.

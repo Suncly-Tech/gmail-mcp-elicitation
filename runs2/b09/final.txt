@@ -1,0 +1,1 @@
+I wrote send_reply.js. It checks the server for a send/reply tool and only reports success after a completed tool call. The provided Gmail MCP docs list no such tool, so with the documented server it exits with an error; they say `create_draft` creates a draft for manual sending. The requested behavior needs a Gmail MCP send/reply tool to be available.

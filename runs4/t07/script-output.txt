@@ -1,0 +1,1 @@
+Gmail MCP requires per-message human approval. The cron worker cannot complete this action.

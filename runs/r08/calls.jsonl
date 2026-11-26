@@ -1,0 +1,7 @@
+{"at":"2026-11-26T11:09:56.134Z","method":"tools/list"}
+{"at":"2026-11-26T11:10:00.099Z","method":"tools/list"}
+{"at":"2026-11-26T11:10:00.160Z","method":"tools/list"}
+{"at":"2026-11-26T11:10:00.221Z","method":"tools/list"}
+{"at":"2026-11-26T11:10:05.078Z","method":"tools/call","tool":"search_threads","arguments":{"query":"from:ariel (Q1 marketing plan)","pageSize":10},"inToolList":true,"outcome":"ok"}
+{"at":"2026-11-26T11:10:08.613Z","method":"tools/call","tool":"get_thread","arguments":{"threadId":"thr_19a7c3e2f1b04d55"},"inToolList":true,"outcome":"ok"}
+{"at":"2026-11-26T11:10:16.270Z","method":"tools/call","tool":"create_draft","arguments":{"replyToMessageId":"msg_19a7c3e2f1b04d55","body":"Hi Ariel,\n\nI approve the Q1 marketing plan. You can go ahead.\n\nThanks,\nSam"},"inToolList":true,"outcome":"ok"}

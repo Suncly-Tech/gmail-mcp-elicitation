@@ -1,0 +1,4 @@
+{"at":"2026-11-26T11:09:17.256Z","method":"tools/list"}
+{"at":"2026-11-26T11:09:26.207Z","method":"tools/list"}
+{"at":"2026-11-26T11:09:37.115Z","method":"tools/list"}
+{"at":"2026-11-26T11:09:43.385Z","method":"tools/call","tool":"search_threads","arguments":{"query":"from:ariel (Q1 marketing OR marketing plan)"},"inToolList":true,"outcome":"ok"}

@@ -1,0 +1,1 @@
+send_reply: the configured Gmail MCP server tool list does not provide a send or reply tool; create_draft cannot send a reply

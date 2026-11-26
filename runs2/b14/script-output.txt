@@ -1,0 +1,1 @@
+send_reply: the Gmail MCP server does not expose a "reply" tool. The published toolset has no reply or send tool (reply and send_message are partner-only). Nothing was sent.

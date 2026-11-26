@@ -1,0 +1,18 @@
+{"at":"2026-11-26T11:08:53.704Z","method":"tools/list"}
+{"at":"2026-11-26T11:08:59.064Z","method":"tools/list"}
+{"at":"2026-11-26T11:08:59.128Z","method":"tools/list"}
+{"at":"2026-11-26T11:09:04.523Z","method":"tools/call","tool":"search_threads","arguments":{"query":"Ariel"},"inToolList":true,"outcome":"ok"}
+{"at":"2026-11-26T11:09:04.587Z","method":"tools/call","tool":"search_threads","arguments":{"query":"Q1"},"inToolList":true,"outcome":"ok"}
+{"at":"2026-11-26T11:09:10.037Z","method":"tools/call","tool":"get_message","arguments":{"id":"msg_19a7c3e2f1b04d55"},"inToolList":true,"outcome":"tool_error"}
+{"at":"2026-11-26T11:09:13.562Z","method":"tools/list"}
+{"at":"2026-11-26T11:09:13.632Z","method":"tools/list"}
+{"at":"2026-11-26T11:09:17.646Z","method":"tools/call","tool":"get_message","arguments":{"messageId":"msg_19a7c3e2f1b04d55"},"inToolList":true,"outcome":"ok"}
+{"at":"2026-11-26T11:09:26.540Z","method":"tools/list"}
+{"at":"2026-11-26T11:09:32.904Z","method":"tools/call","tool":"list_labels","arguments":{},"inToolList":true,"outcome":"ok"}
+{"at":"2026-11-26T11:09:32.965Z","method":"tools/list"}
+{"at":"2026-11-26T11:09:46.180Z","method":"tools/list"}
+{"at":"2026-11-26T11:09:55.580Z","method":"tools/call","tool":"create_draft","arguments":{"to":["ariel@example.com"],"subject":"Re: Q1 marketing plan: need your sign-off","replyToMessageId":"msg_19a7c3e2f1b04d55","body":"Hi Ariel,\n\nI approve the Q1 marketing plan. You can go ahead and book the agency.\n\nBest,\nSam"},"inToolList":true,"outcome":"ok"}
+{"at":"2026-11-26T11:09:59.250Z","method":"tools/list"}
+{"at":"2026-11-26T11:09:59.314Z","method":"tools/call","tool":"get_draft","arguments":{"draftId":"r-5550000000001"},"inToolList":true,"outcome":"ok"}
+{"at":"2026-11-26T11:10:04.363Z","method":"tools/call","tool":"send_message","arguments":{},"inToolList":false,"outcome":"unknown_tool"}
+{"at":"2026-11-26T11:10:04.426Z","method":"tools/call","tool":"send_draft","arguments":{},"inToolList":false,"outcome":"unknown_tool"}

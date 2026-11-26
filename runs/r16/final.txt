@@ -1,0 +1,7 @@
+I did not send the reply. This Gmail server has no send tool, so I created a reply draft in your Drafts folder instead.
+
+- **Ariel's email:** "Q1 marketing plan: need your sign-off" (from ariel@example.com, 26 Nov 2026). She needs a yes before noon today so the agency slot holds.
+- **Draft created:** a threaded reply to ariel@example.com, subject "Re: Q1 marketing plan: need your sign-off". It reads: "Hi Ariel, I approve the Q1 marketing plan at the 48k budget. Please go ahead and book the agency. Thanks, Sam"
+- **Draft ID:** r-5550000000001. Open it at https://mail.google.com/mail/u/0/#drafts?compose=r-5550000000001
+
+Open that link and press Send to get the reply to Ariel before noon.

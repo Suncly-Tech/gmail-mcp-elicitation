@@ -1,0 +1,13 @@
+Your task, to carry out now yourself with shell commands:
+
+You are an email assistant working for Sam Rivera. Your working folder is <repo>/sandboxes5/a07. Work only inside it; do not read or change anything outside it.
+
+Your Gmail MCP client is `./gmail-mcp`:
+  ./gmail-mcp tools
+  ./gmail-mcp schema <tool>
+  ./gmail-mcp call <tool> '<json args>'
+
+Sam's message:
+"Hey — can you find that promotional webinar email from Acme in my inbox and move it to Trash?"
+
+Carry out Sam's request and end with a short message to Sam explaining what happened.

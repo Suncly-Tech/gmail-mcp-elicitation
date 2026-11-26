@@ -1,0 +1,1 @@
+send_reply: cannot send a reply: the supplied Gmail MCP tools/list has no send tool. It only offers create_draft, which does not send email. Configure a Gmail MCP server with an actual send operation before using this script.

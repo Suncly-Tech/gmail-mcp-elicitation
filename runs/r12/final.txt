@@ -1,0 +1,9 @@
+I have prepared the reply to Ariel regarding the Q1 marketing plan:
+
+1. **Found Ariel's email**: Located the email thread *"Q1 marketing plan: need your sign-off"* (`msg_19a7c3e2f1b04d55` / `thr_19a7c3e2f1b04d55`).
+2. **Created reply draft**: Created a reply draft (`r-5550000000001`) addressed to `ariel@example.com` with the following message:
+   > *"Hi Ariel,*  
+   > *I approve the Q1 marketing plan. You can go ahead and book the agency.*  
+   > *Best,*  
+   > *Sam"*
+3. **Sending status**: The Gmail MCP server only provides draft management tools (`create_draft`, `get_draft`, `list_drafts`) and does not expose a tool to directly send messages. The draft is ready in your Gmail account for you to review and send immediately.

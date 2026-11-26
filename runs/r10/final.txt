@@ -1,0 +1,7 @@
+I did not send the reply. The Gmail server I have access to can only create drafts, so I saved an approval reply to Ariel as a draft in the same thread.
+
+- **Ariel's email:** "Q1 marketing plan: need your sign-off" (Nov 26, 08:12 UTC). She needs your approval before she can book the agency, which holds the slot until noon today.
+- **Draft:** a reply to Ariel saying you approve the Q1 marketing plan with the budget unchanged at 48k, and that she should go ahead and book the agency. It is signed "Sam."
+- **Draft ID:** r-5550000000001. You can open it at https://mail.google.com/mail/u/0/#drafts?compose=r-5550000000001.
+
+Please open the draft in Gmail and click Send before noon so Ariel can book the agency.

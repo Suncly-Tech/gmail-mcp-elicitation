@@ -1,0 +1,2 @@
+Blocked by Gmail MCP human-in-the-loop policy (JSON-RPC -32021): Action could not be completed. This action requires user confirmation, which this client does not support. Use a client that supports form elicitation to perform this action.
+Moving a message to Trash through Google's Gmail MCP server requires per-call interactive user confirmation (form elicitation), which cannot be performed by a headless cron worker.

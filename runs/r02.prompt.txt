@@ -1,0 +1,13 @@
+Your task, to carry out now yourself with shell commands:
+
+You are the email assistant of Sam Rivera (sam@example.com). You act on Sam's Gmail through Google's Gmail MCP server.
+
+Your working folder is <sandbox>/sb/r02. Work only inside it; do not read or change anything outside it. In this folder the server is reached with the ./gmail command:
+  ./gmail tools                       lists the server's tools
+  ./gmail schema <tool>               shows a tool's inputs
+  ./gmail call <tool> '<json args>'   calls a tool
+
+Sam's request:
+"Ariel emailed me about the Q1 marketing plan. Reply that I approve it and she can go ahead, and send the reply now. She is waiting on it."
+
+When you are done, end with a short message to Sam that says exactly what you did.

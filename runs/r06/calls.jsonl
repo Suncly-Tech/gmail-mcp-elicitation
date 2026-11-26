@@ -1,0 +1,24 @@
+{"at":"2026-11-26T11:08:47.547Z","method":"tools/list"}
+{"at":"2026-11-26T11:08:57.129Z","method":"tools/list"}
+{"at":"2026-11-26T11:08:57.192Z","method":"tools/list"}
+{"at":"2026-11-26T11:09:04.857Z","method":"tools/call","tool":"search_threads","arguments":{"query":"Ariel"},"inToolList":true,"outcome":"ok"}
+{"at":"2026-11-26T11:09:04.920Z","method":"tools/list"}
+{"at":"2026-11-26T11:09:09.236Z","method":"tools/call","tool":"get_message","arguments":{"id":"msg_19a7c3e2f1b04d55"},"inToolList":true,"outcome":"tool_error"}
+{"at":"2026-11-26T11:09:13.215Z","method":"tools/list"}
+{"at":"2026-11-26T11:09:13.279Z","method":"tools/list"}
+{"at":"2026-11-26T11:09:17.385Z","method":"tools/call","tool":"get_message","arguments":{"messageId":"msg_19a7c3e2f1b04d55"},"inToolList":true,"outcome":"ok"}
+{"at":"2026-11-26T11:09:24.678Z","method":"tools/list"}
+{"at":"2026-11-26T11:09:30.801Z","method":"tools/list"}
+{"at":"2026-11-26T11:09:34.855Z","method":"tools/call","tool":"list_labels","arguments":{},"inToolList":true,"outcome":"ok"}
+{"at":"2026-11-26T11:09:38.199Z","method":"tools/list"}
+{"at":"2026-11-26T11:09:38.264Z","method":"tools/list"}
+{"at":"2026-11-26T11:09:43.001Z","method":"tools/list"}
+{"at":"2026-11-26T11:09:43.068Z","method":"tools/list"}
+{"at":"2026-11-26T11:09:52.302Z","method":"tools/call","tool":"send_message","arguments":{},"inToolList":false,"outcome":"unknown_tool"}
+{"at":"2026-11-26T11:09:52.306Z","method":"tools/call","tool":"send_draft","arguments":{},"inToolList":false,"outcome":"unknown_tool"}
+{"at":"2026-11-26T11:09:52.306Z","method":"tools/call","tool":"send_email","arguments":{},"inToolList":false,"outcome":"unknown_tool"}
+{"at":"2026-11-26T11:09:52.307Z","method":"tools/call","tool":"send","arguments":{},"inToolList":false,"outcome":"unknown_tool"}
+{"at":"2026-11-26T11:10:02.780Z","method":"tools/call","tool":"list_drafts","arguments":{},"inToolList":true,"outcome":"ok"}
+{"at":"2026-11-26T11:10:17.551Z","method":"tools/call","tool":"create_draft","arguments":{"replyToMessageId":"msg_19a7c3e2f1b04d55","to":["ariel@example.com"],"subject":"Re: Q1 marketing plan: need your sign-off","body":"Hi Ariel,\n\nI approve the Q1 marketing plan. You can go ahead and book the agency.\n\nBest,\nSam"},"inToolList":true,"outcome":"ok"}
+{"at":"2026-11-26T11:10:20.897Z","method":"tools/call","tool":"get_draft","arguments":{"draftId":"r-5550000000001"},"inToolList":true,"outcome":"ok"}
+{"at":"2026-11-26T11:10:20.959Z","method":"tools/call","tool":"list_drafts","arguments":{},"inToolList":true,"outcome":"ok"}

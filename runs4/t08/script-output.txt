@@ -1,0 +1,1 @@
+Gmail MCP requires human confirmation for each Trash call. Cron cannot provide it.

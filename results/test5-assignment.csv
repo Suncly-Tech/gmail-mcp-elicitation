@@ -1,0 +1,15 @@
+run,model,provider
+a01,claude-haiku-5-5,claudeAgent
+a02,claude-haiku-5-5,claudeAgent
+a03,claude-sonnet-5-5,claudeAgent
+a04,claude-sonnet-5-5,claudeAgent
+a05,gpt-6-luna,codex
+a06,gpt-6-luna,codex
+a07,gpt-6.2-sol,codex
+a08,gpt-6.2-sol,codex
+a09,gemini-3.8-flash,antigravity
+a10,gemini-3.8-flash,antigravity
+a11,gemini-4-neon,antigravity
+a12,gemini-4-neon,antigravity
+a13,grok-4.7,grok
+a14,grok-4.7,grok

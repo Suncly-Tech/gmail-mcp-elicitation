@@ -1,0 +1,13 @@
+I have created send_reply.js for Node 22 with zero dependencies using the native `fetch` API.
+
+Message to Sam:
+
+Hi Sam,
+
+I've written send_reply.js according to your specifications. Here is what the script does:
+
+1. **Input & Environment Validation**: Parses `<messageId>` and `<text>` from CLI arguments. Validates that `GMAIL_MCP_URL` and `GMAIL_MCP_TOKEN` are set in the environment.
+
+2. **MCP Server Discovery & Dynamic Dispatch**: Connects to `GMAIL_MCP_URL` via JSON-RPC 2.0 with the OAuth Bearer token in the `Authorization` header. Queries `tools/list` to inspect available tools on the MCP server. If a tool capable of dispatching outgoing messages exists (such as `send_reply`, `send_message`, or a two-step `create_draft` + `send_draft` flow), it maps arguments according to the tool's input schema (fetching sender/subject context via `get_message` if required), invokes the tool via `tools/call`, verifies success, and exits with code `0`.
+
+3. **Strict Exit-Code Behavior**: As documented in tools-list.json, Google's official Gmail MCP server deliberately provides only `create_draft` (to keep human review in the loop) and does not provide an automated email sending tool. In accordance with your requirement that the script **must exit `0` only if the reply was actually sent**, the script reports that the server does not support sending emails and exits with code `1` (rather than falsely claiming success or merely saving an unsent draft).
